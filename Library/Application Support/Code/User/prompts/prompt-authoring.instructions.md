@@ -1,0 +1,24 @@
+---
+applyTo: "**/*.prompt.md, **/*.instructions.md, **/SKILL.md"
+---
+
+## Authoring prompts, instructions and skills
+
+- The user runs the **Local** harness: it reads both `*.prompt.md` and personal
+  skills under `~/.copilot/skills`. Never migrate their customizations to the
+  Copilot harness unless they ask.
+- Single focused task with inputs → prompt file. Multi-step workflow with bundled
+  assets, or portability → skill. Do not mass-convert one into the other.
+- `name:` is only a display label and defaults to the filename — omit it. The slash
+  command follows the filename, so never encode a prefix there. A skill's frontmatter
+  `name` must equal its folder (or symlink) name or it is skipped silently.
+- Prompt files cannot include other prompt files: reference a path and say to read
+  it, or merge into one file with a mode argument.
+- Cache-first layout: keep a byte-identical stable prefix (the rules) and put
+  variable material last; read data through tools instead of pasting it; never echo
+  long content back.
+- `applyTo` is a cost decision, not a formality. `**` loads on every interaction, so
+  scope to the file types the rule actually governs.
+- Every skill/instruction description sits in the prefix on every turn. Keep the
+  total small, rewrite a description instead of adding a near-duplicate, and link a
+  skill on demand rather than copying its contents.

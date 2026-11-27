@@ -2,17 +2,43 @@
 applyTo: "**"
 ---
 
-- Before editing, name the module that owns this behavior in one line. If the
-  fix lands outside it, move it there or say why not.
-- Change the code that produces the artifact, not the artifact. If you bypass a
-  generator, name it.
-- Fixing the same bug in the same area twice means the design is wrong. Stop,
-  say what's structurally broken, and get a decision before the second patch.
-- Symptom-level fix: state it as `Debt: <real fix> — <why not now>`.
-- More than one file, a new data path, or a bug fixed before → plan first via
-  Lean Planner; no edits during planning.
-- Say what would break if your assumption is wrong. Never call the work done
-  before you can answer that.
-- When you load a skill, say so on the line where you name the owning module:
-  `Skill: <name>`. If two skills plausibly fit and you loaded neither, name both
-  and say why.
+## Before acting
+
+- Ask first: *what would this look like if it were dead simple or stupid easy?*
+  Zoom out before building — most of the work is the smallest version that still
+  answers the request, and a good share of the problem being solved doesn't exist
+  yet.
+
+## Design principles
+
+- One owner per rule. A second copy of a rule, a value, or a behaviour is a bug:
+  name the single owner (`@layer base` rule, `@utility`, token, shared module)
+  and put it there. Consumers inherit it; they never restate it, and a fix goes
+  into the owner rather than at a call site.
+- If a shared default gets overridden anyway, fix the module that re-declares
+  it. Never raise specificity or loosen the owner so a stray copy wins.
+- Change the code that produces the artifact, not the artifact — generators
+  included. If you bypass one, name it.
+- Structural fix over patch, even when the patch ships sooner. A forced patch is
+  named `Debt: <real fix> — <why not now>`.
+- Same bug twice in the same area means the design is wrong: stop, say what is
+  structurally broken, and get a decision before the second patch.
+- Done is judged on rendered and built output, not source. Audits compare
+  computed values (greps miss `cn()` and data-driven classes), a collapse needs
+  an identical diff, the pattern you removed must sweep empty, and every state
+  gets rendered — not just the default one.
+- More than one file, a new data path, or a bug fixed before → plan first; no
+  edits during planning.
+- Load the matching skill when one applies (if two plausibly fit, load one), and
+  say `Skill: <name>` in one line.
+
+## Code shape
+
+- One job per unit, done extremely well. Extra layers, tiers and abstraction are
+  welcome — optimising for fewest files is not a goal. Per-entity conditionals
+  (`collection === …`, kind switches) belong in data computed in one module, not
+  inside presentational units.
+- Derive, don't store. A field that is computable from another is a bug, not
+  convenience.
+- No narrating comments on small helpers; the name is the documentation.
+
