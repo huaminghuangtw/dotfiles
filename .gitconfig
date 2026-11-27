@@ -185,3 +185,5 @@
     }; f"
 [maintenance]
 	repo = /Users/huaminghuang/Library/Mobile Documents/iCloud~is~workflow~my~workflows/Documents/Shortcutomation
+[protocol "file"]
+	allow = always

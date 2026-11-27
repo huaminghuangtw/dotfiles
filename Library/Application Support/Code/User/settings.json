@@ -122,7 +122,6 @@
     "chat.planAgent.defaultModel": "DeepSeek V4.1 Flash (deepseek)",
     "chat.agentSessions.showExternal": "last24Hours",
     "chat.contextUsage.enabled": false,
-    "chat.viewSessions.orientation": "stacked",
     "workbench.browser.experimentalUserTools.enabled": true,
     "chat.tools.urls.autoApprove": {
         "https://huam.ing/*": true,
@@ -270,4 +269,5 @@
         "Invoke-Expression": false,
         "iex": false
     },
+    "chat.viewSessions.orientation": "stacked",
 }
