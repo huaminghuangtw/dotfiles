@@ -1,14 +1,21 @@
 ---
-description: "Publish the huam.ing site repo: sync submodules, commit with a generated message, rebase, push"
-argument-hint: "Optional: commit message, or a scope like 'components' to steer the generated subject"
+description: "Publish a site repo: sync submodules to upstream, commit with a generated message, rebase, push"
+argument-hint: "Optional: repo (huam.ing | shortcutomation.com), a scope like 'components', or a commit message"
 agent: "agent"
 ---
 
-Publish the site repo. The user has already decided the work is ready: sync submodules, write the subject, commit, rebase, push. Never ask for confirmation, never ask for the message.
+Publish a site repo. The user has already decided the work is ready: sync submodules, write the subject, commit, rebase, push. Never ask for confirmation, never ask for the message.
 
-Repo: `~/Sites/huam.ing`.
+Repo — the first argument when it names one, else `huam.ing`:
 
-## 1. Sync submodules
+| repo | path | deploy |
+| --- | --- | --- |
+| `huam.ing` | `~/Sites/huam.ing` | `build-check.yml` builds and deploys — `gh run list --workflow build-check.yml --limit 1` |
+| `shortcutomation.com` | `~/Sites/shortcutomation.com` | no deploy workflow; the host builds from the push |
+
+Below commands hardcode `~/Sites/huam.ing`; swap in the chosen row's path.
+
+## 1. Sync submodules to upstream
 
 ```bash
 cd ~/Sites/huam.ing && git rev-parse --abbrev-ref HEAD
@@ -16,15 +23,18 @@ cd ~/Sites/huam.ing && git rev-parse --abbrev-ref HEAD
 
 It must print `main`. If not, say which branch and stop.
 
+Every submodule is a separate repo with its own upstream, and that upstream is the single source of truth: the parent records upstream's tip and nothing else. Layouts differ per site (`src/content/*`, plus extras like `src/Shortcutomation`), so never hand-list paths — `.gitmodules` and `git submodule foreach` already know them. Anything local in a submodule checkout — modified files, untracked files, unpushed commits — is discarded here, never carried into the parent commit. That content publishes from its own repo and reaches the site on a later publish.
+
 ```bash
 cd ~/Sites/huam.ing && git submodule foreach -q '
   git fetch -q --prune --unshallow origin 2>/dev/null
-  git fetch -q --prune origin || exit 0
-  git merge -q --ff-only "origin/$(git rev-parse --abbrev-ref HEAD)" || echo "SKIP $path"
+  git fetch -q --prune origin
+  up=$(git symbolic-ref -q --short refs/remotes/origin/HEAD || echo origin/main)
+  git reset -q --hard "$up" && git clean -qfd && echo "OK $path $up"
 '
 ```
 
-`SKIP` means uncommitted edits or a detached HEAD — not a failure, keep going and mention it at the end. The unshallow is the point: a submodule missing the history that links two pointers makes the later rebase report `commits don't follow merge-base`, which looks like divergence and is not.
+`foreach` stops at the first failing command, so a path that cannot reach upstream halts the publish — name it and stop. `git clean -fd` without `-x` drops untracked content, which would otherwise reach the build without existing in any repo, and keeps ignored build output. The unshallow is the point: a submodule missing the history that links two pointers makes the later rebase report `commits don't follow merge-base`, which looks like divergence and is not.
 
 ## 2. Commit
 
@@ -54,10 +64,11 @@ cd ~/Sites/huam.ing && git add $(git diff --name-only --diff-filter=U) && GIT_ED
 
 At most three times. Any other conflict → `git rebase --abort`, report the files, stop.
 
-Then prove no content repo went backwards. Any `REWIND` halts the publish:
+Then prove no content repo went backwards against what is deployed. Any `REWIND` halts the publish:
 
 ```bash
-cd ~/Sites/huam.ing && git diff origin/main HEAD --raw -- src/content |
+cd ~/Sites/huam.ing && git diff origin/main HEAD --raw -- \
+  $(git config -f .gitmodules --get-regexp '^submodule\..*\.path$' | cut -d' ' -f2) |
   awk '{print $NF, $3, $4}' | while read -r p old new; do
     git -C "$p" merge-base --is-ancestor "$old" "$new" && echo "OK $p" || echo "REWIND $p"
   done
@@ -74,10 +85,11 @@ Rejected → one more `git pull --rebase --autostash origin main`, retry once. S
 Two lines:
 
 1. the subject and its short SHA;
-2. `pushed — build-check.yml will build and deploy (gh run list --workflow build-check.yml --limit 1)`, plus any `SKIP` paths.
+2. `pushed` and that repo's deploy line from the table.
 
 ## Rules
 
+- Submodules are upstream-only. This prompt reads upstream's tip and discards local submodule state; it never commits, pushes, amends, or merges inside one.
 - Never `--force`, `--no-verify`, or `--amend`.
 - Never `npm run fetch`, `build`, or `deploy` — CI builds and deploys from the push.
 - Never touch `Second-Brain` or a content repo's own history.
