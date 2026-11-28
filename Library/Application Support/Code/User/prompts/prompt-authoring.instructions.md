@@ -10,8 +10,9 @@ applyTo: "**/*.prompt.md, **/*.instructions.md, **/SKILL.md"
 - Single focused task with inputs → prompt file. Multi-step workflow with bundled
   assets, or portability → skill. Do not mass-convert one into the other.
 - `name:` is only a display label and defaults to the filename — omit it. The slash
-  command follows the filename, so never encode a prefix there. A skill's frontmatter
-  `name` must equal its folder (or symlink) name or it is skipped silently.
+  command follows the filename, so never encode a prefix there. A skill is listed
+  under its folder name whatever `name:` says, so a mismatch never explains a missing
+  skill. For a symlink keep the link name equal to the target's `name:` — untested.
 - Prompt files cannot include other prompt files: reference a path and say to read
   it, or merge into one file with a mode argument.
 - Cache-first layout: keep a byte-identical stable prefix (the rules) and put

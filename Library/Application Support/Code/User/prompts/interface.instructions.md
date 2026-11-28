@@ -26,6 +26,8 @@ applyTo: "**/*.astro, **/*.css, **/*.ts, **/*.tsx, **/*.jsx"
 - Separate surfaces with transparency, not fixed colour — a translucent hairline
   or shadow adapts to whatever background it lands on; a solid border only works
   on the background it was designed for.
+- Bespoke charts, network diagrams and hand-built SVG start by reading
+  `~/.copilot/skills/claude-d3js-skill/SKILL.md` — before the code, not after.
 
 ## Motion and accessibility stance (any site)
 
