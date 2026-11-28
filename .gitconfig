@@ -19,6 +19,7 @@
 [core]
     editor = code --wait
     ignorecase = false
+	excludesFile = ~/.gitignore
 
 [help]
     autocorrect = 1
