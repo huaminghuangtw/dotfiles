@@ -19,6 +19,10 @@ applyTo: "**"
   it. Never raise specificity or loosen the owner so a stray copy wins.
 - Change the code that produces the artifact, not the artifact — generators
   included. If you bypass one, name it.
+- Anything that writes outside the process will one day run twice — a retry, a
+  resumed build, a second run of the generator. Read each line as "if the previous
+  run died here, does this still converge?": a create that tolerates the existing
+  row, a write to temp then rename, a done-marker written last.
 - Structural fix over patch, even when the patch ships sooner. A forced patch is
   named `Debt: <real fix> — <why not now>`.
 - Same bug twice in the same area means the design is wrong: stop, say what is
@@ -41,4 +45,6 @@ applyTo: "**"
 - Derive, don't store. A field that is computable from another is a bug, not
   convenience.
 - No narrating comments on small helpers; the name is the documentation.
+- Leave nothing behind and nothing extra: no dead code, debug output or
+  commented-out blocks, and no unrelated refactor riding along in the change.
 

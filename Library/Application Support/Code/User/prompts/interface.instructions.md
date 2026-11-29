@@ -11,6 +11,8 @@ applyTo: "**/*.astro, **/*.css, **/*.ts, **/*.tsx, **/*.jsx"
 - Enter may be expressive, exit must be quiet. Entrances can stagger opacity +
   translate + blur (~80ms apart, section by section); exits go the same direction,
   finish faster, and lean on opacity — leaving should never ask for attention.
+  Never ease-in on an exit: a transition that starts slow reads as hesitation.
+  Enter and exit ease out; movement eases in-out.
 - Concentric radii: outer radius = inner radius + padding. If the nesting doesn't
   satisfy that relation it looks wrong at any set of values.
 - Optical over geometric alignment. Icon + label controls need slightly less
@@ -28,6 +30,21 @@ applyTo: "**/*.astro, **/*.css, **/*.ts, **/*.tsx, **/*.jsx"
   on the background it was designed for.
 - Bespoke charts, network diagrams and hand-built SVG start by reading
   `~/.copilot/skills/claude-d3js-skill/SKILL.md` — before the code, not after.
+
+## Forms (any site)
+
+- Never submit, search or clear on Enter while an IME is composing. Cancel the
+  default action before deciding, then bail on `event.isComposing` **or**
+  `keyCode === 229` — Safari can deliver the confirming keydown after
+  `compositionend`, so `isComposing` alone misses it. Keep an explicit Send
+  button for keyboards that emit no usable Enter, and keep Shift+Enter a newline.
+- Once a field shows an error, re-check it on input and drop the message the
+  moment the value is valid. An error still sitting on corrected input reads as
+  "wrong" and teaches people to ignore errors.
+- Essential text — headings, actions, error messages, names — is never clipped at
+  narrow widths, browser zoom or larger text: fluid sizes, content-driven heights,
+  unitless line-height, no fixed-height boxes. Truncate only values that are
+  genuinely unpredictable, and give the full value a visible way to be read.
 
 ## Motion and accessibility stance (any site)
 

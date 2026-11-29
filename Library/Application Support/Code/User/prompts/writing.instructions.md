@@ -13,3 +13,10 @@ applyTo: "**/*.md, **/*.mdx"
   the questions to get to the prose.
 - This applies to newsletters, posts, notes and journal entries — not only when the
   user invokes a drafting prompt.
+
+## Claims and numbers
+
+- Every claim the text makes, the page it links makes at the same strength.
+  Readers repeat the post, not the source.
+- A number without its mechanism is a rumour. State what was measured, how, and
+  how much it varies; a gap smaller than the variation is "no measurable change".

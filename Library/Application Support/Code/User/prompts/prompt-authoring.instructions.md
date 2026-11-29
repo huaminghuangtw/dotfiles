@@ -22,4 +22,5 @@ applyTo: "**/*.prompt.md, **/*.instructions.md, **/SKILL.md"
   scope to the file types the rule actually governs.
 - Every skill/instruction description sits in the prefix on every turn. Keep the
   total small, rewrite a description instead of adding a near-duplicate, and link a
-  skill on demand rather than copying its contents.
+  skill on demand rather than copying its contents. Add a line only where behaviour
+  actually fails — nothing the model already does.
