@@ -49,7 +49,8 @@ applyTo: "**/*.astro, **/*.css, **/*.ts, **/*.tsx, **/*.jsx"
 ## Motion and accessibility stance (any site)
 
 - Motion is a ~150ms interpolation over colour, border, opacity, transform and
-  filter; scale and pulse nudges are fine.
+  filter; scale and pulse nudges are fine. An infinite spinner reporting progress
+  is status, not choreography — allowed.
 - **Never** add `@media (prefers-reduced-motion: reduce)` guards or `matchMedia`
   checks — motion plays the same for everyone.
 - No screen-reader scaffolding: no `sr-only` text, skip links, visually-hidden
@@ -74,9 +75,12 @@ for a brand-new site, ask which direction it should take.
   takes its chrome from `@utility panel` (`--secondary` + 1px `--border` +
   `--shadow-popover` + 6px radius), so a child sitting 4px inside is 2px. Never an
   accent-coloured hover on chrome.
-- Sentence-case labels — never `uppercase`, `tracking-widest` or small-caps. The only
-  exceptions are prose-scoped: `.appendix-label` and `.prose .footnotes h2`. UI text
-  13–14px at weight 500, muted.
-- Sans for all chrome; serif only for `.prose` body and the brand mark.
+- Sentence-case labels — never `uppercase`, any letter-spacing (`tracking-wide`,
+  `tracking-wider`, `tracking-widest`), or small-caps. The only exceptions are
+  prose-scoped: `.appendix-label` and `.prose .footnotes h2`. UI text 13–14px at
+  weight 500, muted.
+- Sans for all chrome; serif only for `.prose` body, the brand mark, a
+  decorative glyph, caption or pull-quote that sits inside prose, and the footer
+  sign-off (mantra line + support note).
 - Every transition goes through `@utility ui-transition` (150ms, 12 properties).
 - Dark flexoki palette only; no light/paper theme unless explicitly requested.
