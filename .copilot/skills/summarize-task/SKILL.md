@@ -1,4 +1,5 @@
 ---
+name: summarize-task
 description: "Summarizes the session via journal (which writes the journal entry) and drafts a TIL post about what was learned. Use at the end of a working session."
 ---
 

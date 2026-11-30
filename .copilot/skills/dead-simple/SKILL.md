@@ -1,4 +1,5 @@
 ---
+name: dead-simple
 description: Zoom out before building — apply the dead-simple gate.
 ---
 

@@ -1,7 +1,7 @@
 ---
+name: journal
 description: "Summarize this session and write the summary into the latest Daily-Bullet-Journal entry"
 argument-hint: "Optional: topic or focus for the summary"
-agent: "agent"
 ---
 
 Summarize this session, then write that summary into the user's Obsidian daily journal. The entry *is* the summary — one artifact, no separate prose version.

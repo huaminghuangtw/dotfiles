@@ -1,7 +1,7 @@
 ---
+name: publish
 description: "Publish a site repo: sync submodules to upstream, commit with a generated message, rebase, push"
 argument-hint: "Optional: repo (huam.ing | shortcutomation.com), a scope like 'components', or a commit message"
-agent: "agent"
 ---
 
 Publish a site repo. The user has already decided the work is ready: sync submodules, write the subject, commit, rebase, push. Never ask for confirmation, never ask for the message.
