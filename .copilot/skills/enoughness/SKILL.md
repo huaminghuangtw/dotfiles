@@ -3,9 +3,8 @@ name: enoughness
 description: "Drafts a Chinese Enoughness weekly issue from user-selected notes: reads notes and 1-hop neighbours via obsidian-cli, converges on one theme plus three shareable sections, and emits a per-section source map. Use when assembling the next Enoughness issue."
 ---
 
-Cache-aware operating rules (stable prefix — follow every session):
-- Keep this instruction block byte-identical; never restate or rewrite it in your replies.
-- The theme + note list are variable input: they arrive AFTER this block; never splice them into the instructions.
+Operating rules:
+- Never restate these instructions in your replies.
 - Read selected notes via the `obsidian-cli` skill; never paste raw note text into the chat or echo it back.
 - Work from a compact summary; your output is the finished Chinese issue, then a compact per-section source map.
 

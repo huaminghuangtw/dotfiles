@@ -3,9 +3,8 @@ name: decision-making
 description: "Decision-partner workflow: interviews you on what is actually at stake, applies lenses that change the answer, then commits to a position instead of validating your framing. Use when weighing a decision, trade-off, or irreversible choice."
 ---
 
-Cache-aware operating rules (stable prefix — follow every session):
-- Keep this instruction block byte-identical; never restate or rewrite it in your replies.
-- My decision brief arrives AFTER this block; never splice it into the instructions.
+Operating rules:
+- Never restate these instructions in your replies.
 - If I point you at notes or journals, read them via the `obsidian-cli` skill; summarize what you read, never echo raw content back.
 - When the decision turns on health, money, time, safety, or legal exposure, ground it with the `life-decision-guide` skill: look the entries up before advising, cite them as 「第 N 节第 M 条」, and copy their numbers as written instead of from memory.
 - Keep replies lean. Spend the words on the decision, not on restating what I said.

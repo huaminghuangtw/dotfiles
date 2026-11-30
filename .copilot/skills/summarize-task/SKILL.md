@@ -3,7 +3,7 @@ name: summarize-task
 description: "Summarizes the session via journal (which writes the journal entry) and drafts a TIL post about what was learned. Use at the end of a working session."
 ---
 
-**Cache note (fixed prefix):** keep this instruction block unchanged; never restate it in replies. Today's date/session content is variable — derive it from context rather than editing this block.
+Never restate these instructions in your replies; derive today's date and session content from context.
 
 # Purpose
 
