@@ -11,7 +11,7 @@ End a working session: have `journal` summarize the session and log it, then cap
 
 # Instructions
 
-1. Summary + journal: follow [journal](./journal.prompt.md). It reconstructs the session, writes the `# Wins I Achieved` entry, and returns the summary. That summary is your step-1 output — present it as written, do not paraphrase it or compose a second summary of your own. It owns the journal path, section, format, and frontmatter bump; never write the journal any other way, and never add a second entry if it already logged this session.
+1. Summary + journal: follow the `journal` skill at `~/.copilot/skills/journal/SKILL.md`. It reconstructs the session, writes the `# Wins I Achieved` entry, and returns the summary. That summary is your step-1 output — present it as written, do not paraphrase it or compose a second summary of your own. It owns the journal path, section, format, and frontmatter bump; never write the journal any other way, and never add a second entry if it already logged this session.
 2. Create a TIL **draft** at `/Users/huaminghuang/Library/Mobile Documents/iCloud~md~obsidian/Documents/Second-Brain/Today-I-Learned/posts/<kebab-case-title>.md`:
     - Explain the lesson as if to a five-year-old: simple words, short sentences, and one concrete analogy.
     - Follow the existing posts' conventions: frontmatter with `title`, `created` (today, `YYYY-MM-DD`), `modified` (same), `draft: true`, and `sources` (empty unless the session used external sources). Always include `draft: true` so the post stays unpublished until reviewed.
