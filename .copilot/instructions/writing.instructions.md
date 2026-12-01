@@ -20,3 +20,8 @@ applyTo: "**/*.md, **/*.mdx"
   Readers repeat the post, not the source.
 - A number without its mechanism is a rumour. State what was measured, how, and
   how much it varies; a gap smaller than the variation is "no measurable change".
+
+## TIL posts
+
+- A new TIL post is created with `draft: true`. Publishing is the separate act of
+  removing that line, never a side effect of writing the post.

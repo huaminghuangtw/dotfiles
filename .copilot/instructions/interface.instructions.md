@@ -56,10 +56,11 @@ applyTo: "**/*.astro, **/*.css, **/*.ts, **/*.tsx, **/*.jsx"
 - No screen-reader scaffolding: no `sr-only` text, skip links, visually-hidden
   labels or heading structure added purely for assistive tech. Judge output by what
   is visible, and don't audit for it.
-- ARIA holds only state. Delete no-ops and redundancy (`aria-label` where visible
-  text already names the control); keep `aria-pressed` / `aria-expanded` /
-  `aria-live`, and the single accessible name of an icon-only control. Never use an
-  `aria-*` attribute as a CSS hook — style off `data-*`.
+- ARIA holds only state. **Never add `aria-label`** — no exception for an
+  icon-only control, no name on a bare field: if the name isn't visible, the
+  control has no name. Keep `aria-pressed` / `aria-expanded` / `aria-live`, and
+  nothing else. Never use an `aria-*` attribute as a CSS hook — style off
+  `data-*`.
 
 ## House style — huam.ing only
 
@@ -68,13 +69,29 @@ shortcutomation.com sits on Starlight. There, that site's own tokens and CSS are
 owner — pasting these rules in is the bug. Read the site's existing styles first;
 for a brand-new site, ask which direction it should take.
 
-- Flat, Notion-like chrome: hairline dividers (`--divider`, foreground @12%); hover
-  is `color: var(--title)` or a tint — 5% via `@utility hover-tint` on rows, 8% for
-  items inside popovers; radius 6px (`rounded-md`). No card borders, decorative
-  shadows, `backdrop-blur`, hover translate, pills or squircles. Every raised surface
-  takes its chrome from `@utility panel` (`--secondary` + 1px `--border` +
-  `--shadow-popover` + 6px radius), so a child sitting 4px inside is 2px. Never an
-  accent-coloured hover on chrome.
+- Flat, Notion-like chrome: radius 6px (`rounded-md`), hairline dividers
+  (`--divider`, foreground @12%), hover is `color: var(--title)`. No
+  decorative shadows, `backdrop-blur`, hover translate, squircles, or an
+  accent-coloured hover on chrome. The one full-radius shape is `@utility
+  calm-pill` — wide CTAs and the footnote reference number — and nothing else.
+- The only hover translate allowed is a directional glyph nudging 2px in place
+  (`←`/`→` in `GoToIndexPage`, pager and next/prev links, `RightArrow`): it is a
+  direction cue on the glyph, never the surface itself moving.
+- A control's hover is colour only: `color: var(--title)`, supplied by the global
+  `a:hover` / `button:hover` rule in `global.css`, so an icon button never carries
+  its own hover class, tint, scale or rotation. Fills belong to surfaces and state,
+  not to hover: `bg-tint` (foreground 5%) is a control's rest fill,
+  `bg-tint-strong` (10%) its focus/active/open state, and `@utility hover-tint` is
+  only for a transparent row, card or menu row. Never a hand-rolled
+  `bg-foreground/5`. Text fields add `@utility field` (fill, `--subtle`
+  placeholder, 2px focus ring at `--ring` 50%, no border), so a call site passes
+  size only.
+- A border has three jobs and no others: a divider (`--divider`), the edge of
+  something floating (`@utility panel` — `--secondary` + 1px `--border` +
+  `--shadow-popover`, so a child sitting 4px inside is 2px), and the hairline
+  around media (`@utility media-frame`). A control, card, page section or
+  blockquote never gets an outline; when a surface must separate, it uses the fill
+  ladder or a divider.
 - Sentence-case labels — never `uppercase`, any letter-spacing (`tracking-wide`,
   `tracking-wider`, `tracking-widest`), or small-caps. The only exceptions are
   prose-scoped: `.appendix-label` and `.prose .footnotes h2`. UI text 13–14px at
