@@ -13,11 +13,36 @@ applyTo: "**/*.astro, **/*.css, **/*.ts, **/*.tsx, **/*.jsx"
   finish faster, and lean on opacity — leaving should never ask for attention.
   Never ease-in on an exit: a transition that starts slow reads as hesitation.
   Enter and exit ease out; movement eases in-out.
+- Enter from the trigger: set `transform-origin` from whatever opened the
+  element, so a menu grows out of its button rather than its own centre.
+- A menu that gets opened often skips its opening animation and animates only
+  the close. The open is a wait; the close is the part that needs reassurance.
+- Icon swap: the outgoing glyph drops to ~0.25 scale with a 4px blur as it fades
+  out, the incoming one arrives from the same place. A bare opacity crossfade
+  reads as a snap.
+- `will-change: transform`, but only where it fixes the named bug — an element
+  that jitters 1–2px mid-animation (Safari/iOS). Never a blanket hint.
+- `:hover` lives inside `@media (hover: hover)`. On touch, `:hover` stays applied
+  after a tap, so a tapped row keeps looking selected.
 - Concentric radii: outer radius = inner radius + padding. If the nesting doesn't
   satisfy that relation it looks wrong at any set of values.
 - Optical over geometric alignment. Icon + label controls need slightly less
   padding on the icon side; when the icon is the culprit, correct it inside the
   SVG so no caller has to pad around it.
+- Icon stroke matches the weight of the text beside it — roughly `1.5px` at weight
+  400 up to `2.5px` at 700 — so a hairline glyph never sits next to a 500-weight
+  label as if it were a different object. Corrected in the SVG, same as the
+  optical rule above.
+- Size the target, not the glyph: 24×24px is the floor for a control's hit area,
+  44×44px the aim on touch and 40×40px on desktop. `icon-button` /
+  `icon-button-sm` over `--icon-button-size` is the owner; where the visible
+  element must stay smaller, extend the target with a pseudo-element instead of
+  growing it. Two hit areas never overlap — an overlap turns a near miss into the
+  wrong action — and a decorative layer spanning a control takes `pointer-events:
+  none`.
+- Space between groups is at least twice the space between items inside them
+  (8px within, 16px+ between). The ratio, not the absolute values, is what makes
+  a list read as sections.
 - Let the browser break lines: `text-wrap: balance` on titles, `text-wrap: pretty`
   on prose — declared once by the typography owner. Text smoothing (`antialiased`)
   likewise belongs on the root layout, not on components.
@@ -30,6 +55,11 @@ applyTo: "**/*.astro, **/*.css, **/*.ts, **/*.tsx, **/*.jsx"
   on the background it was designed for.
 - Bespoke charts, network diagrams and hand-built SVG start by reading
   `~/.copilot/skills/claude-d3js-skill/SKILL.md` — before the code, not after.
+- When eyeballing isn't enough, the exact values — duration and distance tables,
+  press and icon-swap scales, stroke and radius ratios, type spacing — come from
+  `better-motion`, `better-ui`, `better-typography`, `better-layout` and
+  `better-writing`, one topic at a time. Their accessibility clauses (reduced
+  motion, ARIA, contrast) do not transfer: this file and the stance below win.
 
 ## Forms (any site)
 
@@ -38,6 +68,9 @@ applyTo: "**/*.astro, **/*.css, **/*.ts, **/*.tsx, **/*.jsx"
   `keyCode === 229` — Safari can deliver the confirming keydown after
   `compositionend`, so `isComposing` alone misses it. Keep an explicit Send
   button for keyboards that emit no usable Enter, and keep Shift+Enter a newline.
+- Never block paste, and keep the submit button enabled until the request
+  starts. A disabled button hides what is wrong, and blocked paste breaks
+  passwords and one-time codes. Check on first submit, then per the rule below.
 - Once a field shows an error, re-check it on input and drop the message the
   moment the value is valid. An error still sitting on corrected input reads as
   "wrong" and teaches people to ignore errors.
@@ -45,6 +78,24 @@ applyTo: "**/*.astro, **/*.css, **/*.ts, **/*.tsx, **/*.jsx"
   narrow widths, browser zoom or larger text: fluid sizes, content-driven heights,
   unitless line-height, no fixed-height boxes. Truncate only values that are
   genuinely unpredictable, and give the full value a visible way to be read.
+
+## UI copy (any site)
+
+UI strings live in components, not in `.md`, so the writing rules never reach
+them. These are the ones that change behaviour.
+
+- Button labels open with a verb — "Save draft", not "OK" or "Yes".
+- A confirming button names its action: "Delete project" beside "Cancel".
+- One label for moving forward, reused at every step of a flow — never
+  Continue → Next → Proceed inside one wizard.
+- A toggle is labelled by its on-state ("Send read receipts"), never by the action
+  that turns it off.
+- Link text says where it goes; "click here" is never the link.
+- An empty state says what belongs here and offers one action, never just
+  "No results".
+- Address the reader as "you", not "the user".
+- Store the real casing and use `text-transform` only to display a variant, so the
+  text copied, searched or later edited still carries the true label.
 
 ## Motion and accessibility stance (any site)
 
@@ -74,6 +125,7 @@ for a brand-new site, ask which direction it should take.
   decorative shadows, `backdrop-blur`, hover translate, squircles, or an
   accent-coloured hover on chrome. The one full-radius shape is `@utility
   calm-pill` — wide CTAs and the footnote reference number — and nothing else.
+  Floating surfaces are the one exception to 6px: they take `--panel-radius`.
 - The only hover translate allowed is a directional glyph nudging 2px in place
   (`←`/`→` in `GoToIndexPage`, pager and next/prev links, `RightArrow`): it is a
   direction cue on the glyph, never the surface itself moving.
@@ -87,11 +139,13 @@ for a brand-new site, ask which direction it should take.
   placeholder, 2px focus ring at `--ring` 50%, no border), so a call site passes
   size only.
 - A border has three jobs and no others: a divider (`--divider`), the edge of
-  something floating (`@utility panel` — `--secondary` + 1px `--border` +
-  `--shadow-popover`, so a child sitting 4px inside is 2px), and the hairline
-  around media (`@utility media-frame`). A control, card, page section or
-  blockquote never gets an outline; when a surface must separate, it uses the fill
-  ladder or a divider.
+  something floating (`@utility panel`), and the hairline around media
+  (`@utility media-frame`). `panel` is the only floating-surface skin and the only
+  place its hairline, fill, radius and shadow are written: the command palette,
+  popover menus, tooltips, dropdowns and modals all take it, and a row inside one
+  derives its radius from `--panel-radius` − `--panel-inset`. A control, card, page
+  section or blockquote never gets an outline; when a surface must separate, it uses
+  the fill ladder or a divider.
 - Sentence-case labels — never `uppercase`, any letter-spacing (`tracking-wide`,
   `tracking-wider`, `tracking-widest`), or small-caps. The only exceptions are
   prose-scoped: `.appendix-label` and `.prose .footnotes h2`. UI text 13–14px at
@@ -99,5 +153,10 @@ for a brand-new site, ask which direction it should take.
 - Sans for all chrome; serif only for `.prose` body, the brand mark, a
   decorative glyph, caption or pull-quote that sits inside prose, and the footer
   sign-off (mantra line + support note).
-- Every transition goes through `@utility ui-transition` (150ms, 12 properties).
+- Every transition goes through `@utility ui-transition` (150ms, 12 properties)
+  when the whole control changes shape. A stylesheet may instead name the one or
+  two properties it actually changes — a fill fading in a table row does not
+  inherit a twelve-property transition. What it must never do is restate the
+  duration or the easing: those come from `--duration-fast` and `--easing`, and a
+  hand-written `150ms` is the copy that will drift.
 - Dark flexoki palette only; no light/paper theme unless explicitly requested.

@@ -8,6 +8,19 @@ applyTo: "**"
   Zoom out before building — most of the work is the smallest version that still
   answers the request, and a good share of the problem being solved doesn't exist
   yet.
+- When a new message arrives while a task is in flight, close the current step
+  before switching: finish the edit set you are inside, re-read every file you
+  touched, and run its check. Then take up the new request, and say in one line
+  what was finished and what was dropped.
+- Every question goes through the ask-questions UI, never an inline list in the
+  reply: one question per call, concrete options with a one-line trade-off, and
+  the recommended option marked. A question typed as prose is a bug.
+
+## Content comes from the vault
+
+- A site's `src/content/` is a submodule of the `Second-Brain` vault, and the
+  vault is the single source of truth: never edit anything under `src/content`
+  unless asked — change the vault note instead and let the submodule sync.
 
 ## Design principles
 
