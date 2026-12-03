@@ -45,6 +45,10 @@ applyTo: "**"
   already in the stack beats a newer one you have to trust.
 - Change the code that produces the artifact, not the artifact — generators
   included. If you bypass one, name it.
+- A recorded number is a bar, not a value to edit. When a check goes red, fix the
+  cause — never lower the threshold, suppress the error (`@ts-ignore`,
+  `eslint-disable`), delete the check, or rewrite the baseline in repo memory to
+  make it green. Tightening the bar is silent; loosening it is loud.
 - Anything that writes outside the process will one day run twice — a retry, a
   resumed build, a second run of the generator. Read each line as "if the previous
   run died here, does this still converge?": a create that tolerates the existing
