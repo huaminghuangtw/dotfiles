@@ -129,6 +129,25 @@ for a brand-new site, ask which direction it should take.
 - The only hover translate allowed is a directional glyph nudging 2px in place
   (`←`/`→` in `GoToIndexPage`, pager and next/prev links, `RightArrow`): it is a
   direction cue on the glyph, never the surface itself moving.
+- No hand-picked hover radius. `@utility hover-tint` writes a block's wash and its
+  corner once — `--tint-strong` at `--radius-md` — so a row, card or menu row never
+  restates either. A hover surface nested in a 6px track or a `panel` takes the
+  concentric radius instead (`--radius-sm`, or `--panel-radius` −
+  `--panel-inset`), which is what the segmented controls and menu items already
+  do. A radius picked at a call site is the copy that will miss the next change.
+- Table rows are the deliberate exception: their wash is **square**. It comes from
+  one default in `@layer base` — `table:has(th + th) tbody tr:hover > *`, where
+  `th + th` is the "two or more columns means data" test, so a one-column layout
+  table is left alone — and it paints the cells because `border-radius` does not
+  paint on a `<tr>`. Rounding it would cost four selectors to draw a 6px nick on
+  the two ends of a full-bleed 700px band; there is no corner there to round, so
+  don't add one back.
+- Bars are rounded at `--radius-xs` (2px): `rounded-xs` in HTML, `rx` capped at 2
+  and at a quarter of the bar's width in SVG, so a narrow column never rounds into
+  a lozenge. That is the one value for chart columns and heatmap cells alike —
+  `DwmChart`, `StravaBars`, `Hotmap`, `DayBlocks`, `LifeInWeeks`. A progress meter
+  or hairline rule is a capsule and keeps `rounded-full`, as do `calm-pill` and the
+  appearance reset dot — but a rectangle never takes one.
 - A control's hover is colour only: `color: var(--title)`, supplied by the global
   `a:hover` / `button:hover` rule in `global.css`, so an icon button never carries
   its own hover class, tint, scale or rotation. Fills belong to surfaces and state,
