@@ -8,6 +8,12 @@ applyTo: "**"
   Zoom out before building — most of the work is the smallest version that still
   answers the request, and a good share of the problem being solved doesn't exist
   yet.
+- Subtract before you add. A new component, prop, option, wrapper, helper or file
+  has to name the thing it removes or replaces; when the answer is "nothing", the
+  smallest version is the change that doesn't add it. Every *no* rule in these
+  files — no `sr-only` scaffolding, no reduced-motion guards, no narrating
+  comments, no stored `repo` or `href` — is an addition that shipped first and had
+  to be taken back out.
 - When a new message arrives while a task is in flight, close the current step
   before switching: finish the edit set you are inside, re-read every file you
   touched, and run its check. Then take up the new request, and say in one line
@@ -24,6 +30,12 @@ applyTo: "**"
 
 ## Design principles
 
+- Search before you define. Before adding a helper or a constant, grep the
+  concept — `Date.UTC`, `toISOString().slice`, `localStorage`, `fetchedAt`,
+  `new Intl.` — not the name you plan to give it. Two files already doing it
+  means the third copy is a module. The grep is the only thing that finds this:
+  five copies of day maths, three storage guards and five fetcher caches all sat
+  behind different names and surfaced in one pass.
 - One owner per rule. A second copy of a rule, a value, or a behaviour is a bug:
   name the single owner (`@layer base` rule, `@utility`, token, shared module)
   and put it there. Consumers inherit it; they never restate it, and a fix goes
@@ -43,6 +55,11 @@ applyTo: "**"
   test: if this broke, would anything say so? A mechanism that fails silently
   loses to a few plain copies under one named owner, and the boring construct
   already in the stack beats a newer one you have to trust.
+- Extract a repeated *sequence*, not a repeated value. Four steps appearing
+  twice — read, parse, check the stamp, write — is a module; one value rendered
+  twice is not, and promoting it is the over-abstraction the rule above rejects.
+  Ask which one the copy is: behaviour that has to stay in step, or a fact that
+  merely matches today.
 - Change the code that produces the artifact, not the artifact — generators
   included. If you bypass one, name it.
 - A recorded number is a bar, not a value to edit. When a check goes red, fix the

@@ -24,3 +24,9 @@ applyTo: "**/*.prompt.md, **/*.instructions.md, **/SKILL.md"
   total small, rewrite a description instead of adding a near-duplicate, and link a
   skill on demand rather than copying its contents. Add a line only where behaviour
   actually fails — nothing the model already does.
+- An instruction names the owner, never the value: "bars use `--radius-xs`", not
+  "bars are 2px"; "external links go through `Link.astro`", not a copy of the
+  attribute string. A value written into a rule is a second copy of it and goes
+  stale in silence — a stale `interface.instructions.md` left in the profile
+  folder once carried a different revision of the real one and was loaded
+  alongside it.
