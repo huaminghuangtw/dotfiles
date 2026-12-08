@@ -148,6 +148,11 @@ for a brand-new site, ask which direction it should take.
   `DwmChart`, `StravaBars`, `Hotmap`, `DayBlocks`, `LifeInWeeks`. A progress meter
   or hairline rule is a capsule and keeps `rounded-full`, as do `calm-pill` and the
   appearance reset dot — but a rectangle never takes one.
+- A data bar is one flat colour, never a gradient: `DwmChart` paints `.dwm-bar` with
+  `fill: var(--dwm-metric)`, a heat cell the same token as `background`. A gradient
+  changes colour where the value does not, so it reads as a second number. An empty
+  heat cell is the exception in the other direction — it takes `--tint-strong`, not a
+  faint tint of the metric.
 - A control's hover is colour only: `color: var(--title)`, supplied by the global
   `a:hover` / `button:hover` rule in `global.css`, so an icon button never carries
   its own hover class, tint, scale or rotation. Fills belong to surfaces and state,

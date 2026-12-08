@@ -28,6 +28,19 @@ applyTo: "**"
   vault is the single source of truth: never edit anything under `src/content`
   unless asked — change the vault note instead and let the submodule sync.
 
+## Repo memory
+
+- Read the file under `/memories/repo/` that covers the area before starting work
+  in it. The filenames sit in context; the contents do not, so a gotcha already
+  paid for gets paid for twice.
+- Write only what a later agent would otherwise have to rediscover, or could
+  undo: the decision and why the alternatives lost, a constraint, a workaround, a
+  non-obvious cause. Class strings, routes and mappings that read straight off
+  the source are duplicates — point at the owner instead of copying it.
+- One entry per decision, present tense. When a decision reverses, rewrite the
+  entry to the current rule and why the old one lost, then delete the steps that
+  produced it; a `SUPERSEDED` trail is a run log that buries the rule.
+
 ## Design principles
 
 - Search before you define. Before adding a helper or a constant, grep the
@@ -95,4 +108,3 @@ applyTo: "**"
 - No narrating comments on small helpers; the name is the documentation.
 - Leave nothing behind and nothing extra: no dead code, debug output or
   commented-out blocks, and no unrelated refactor riding along in the change.
-
