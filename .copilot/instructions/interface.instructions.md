@@ -183,4 +183,8 @@ for a brand-new site, ask which direction it should take.
   inherit a twelve-property transition. What it must never do is restate the
   duration or the easing: those come from `--duration-fast` and `--easing`, and a
   hand-written `150ms` is the copy that will drift.
-- Dark flexoki palette only; no light/paper theme unless explicitly requested.
+- Two palettes from one ladder: `:root` is the dark flexoki theme and
+  `html[data-theme="light"]` reads the same ladder from the paper end. Dividers,
+  panel edges, tints and data ramps stay derived from `--foreground`, so a theme
+  is a token swap, never a per-component branch. `applyTheme` owns the switch and
+  resolves `system` to one of the two; there is no third palette.

@@ -269,5 +269,4 @@
         "Invoke-Expression": false,
         "iex": false
     },
-    "chat.viewSessions.orientation": "stacked",
 }
