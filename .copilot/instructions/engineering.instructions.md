@@ -83,8 +83,10 @@ applyTo: "**"
   resumed build, a second run of the generator. Read each line as "if the previous
   run died here, does this still converge?": a create that tolerates the existing
   row, a write to temp then rename, a done-marker written last.
-- Structural fix over patch, even when the patch ships sooner. A forced patch is
-  named `Debt: <real fix> — <why not now>`.
+- No hacks. Structural fix over patch, even when the patch ships sooner: implement
+  at the architectural or system level, in the layer that owns the behaviour, because
+  a workaround over the symptom leaves the real cause in place. A forced workaround
+  is named `Debt: <real fix> — <why not now>`.
 - Same bug twice in the same area means the design is wrong: stop, say what is
   structurally broken, and get a decision before the second patch.
 - Done is judged on rendered and built output, not source. Audits compare

@@ -60,6 +60,11 @@ applyTo: "**/*.astro, **/*.css, **/*.ts, **/*.tsx, **/*.jsx"
   `better-motion`, `better-ui`, `better-typography`, `better-layout` and
   `better-writing`, one topic at a time. Their accessibility clauses (reduced
   motion, ARIA, contrast) do not transfer: this file and the stance below win.
+- A palette, type pairing or layout that could have been produced for a different
+  product is a default, not a choice. Name the one thing the screen will be
+  remembered by — "deliberately quiet" is an answer, saying nothing is not — and
+  keep numbering and eyebrow labels to the ones that say something true about the
+  content.
 
 ## Forms (any site)
 
@@ -93,6 +98,9 @@ them. These are the ones that change behaviour.
 - Link text says where it goes; "click here" is never the link.
 - An empty state says what belongs here and offers one action, never just
   "No results".
+- A message for a failed action names what failed and the way out — "Your message
+  didn't send. Try again, or email me" — never "Something went wrong", a bare
+  "Invalid", an apology, or a "we".
 - Address the reader as "you", not "the user".
 - Store the real casing and use `text-transform` only to display a variant, so the
   text copied, searched or later edited still carries the true label.
