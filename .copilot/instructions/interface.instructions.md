@@ -167,9 +167,9 @@ for a brand-new site, ask which direction it should take.
   not to hover: `bg-tint` (foreground 5%) is a control's rest fill,
   `bg-tint-strong` (10%) its focus/active/open state, and `@utility hover-tint` is
   only for a transparent row, card or menu row. Never a hand-rolled
-  `bg-foreground/5`. Text fields add `@utility field` (fill, `--subtle`
-  placeholder, 2px focus ring at `--ring` 50%, no border), so a call site passes
-  size only.
+  `bg-foreground/5`. Text fields add `@utility field` (fill, placeholder tone and
+  size, 2px focus ring at `--ring` 50%, no border), so a call site passes size
+  only.
 - A border has three jobs and no others: a divider (`--divider`), the edge of
   something floating (`@utility panel`), and the hairline around media
   (`@utility media-frame`). `panel` is the only floating-surface skin and the only
