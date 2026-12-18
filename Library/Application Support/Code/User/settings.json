@@ -2,7 +2,7 @@
     "window.customTitleBarVisibility": "windowed",
     "security.workspace.trust.untrustedFiles": "open",
     "github.copilot.nextEditSuggestions.enabled": true,
-    "workbench.activityBar.location": "top",
+    "workbench.activityBar.location": "hidden",
     "security.promptForLocalFileProtocolHandling": false,
     "editor.scrollbar.horizontal": "hidden",
     "editor.scrollbar.vertical": "hidden",
