@@ -56,13 +56,21 @@ cd ~/Sites/huam.ing && git commit -m "<subject>"
 cd ~/Sites/huam.ing && git pull --rebase --autostash origin main
 ```
 
-If it stops on a submodule pointer, record what the submodule already has and carry on — step 1 guaranteed that is the newest pointer:
+If it stops on a conflict, list `git diff --name-only --diff-filter=U` first. Any path that is neither `.cache/*` nor a submodule pointer → `git rebase --abort`, report the files, stop. Otherwise resolve by kind:
+
+- `.cache/*` — upstream pushed its own `chore(data): refresh caches`. The caches are interchangeable and the local commit's copy is the freshly fetched one, so keep the copy being published. Inside a rebase `--ours` is upstream and `--theirs` is the local commit:
 
 ```bash
-cd ~/Sites/huam.ing && git add $(git diff --name-only --diff-filter=U) && GIT_EDITOR=true git rebase --continue
+cd ~/Sites/huam.ing && f=$(git diff --name-only --diff-filter=U -- '.cache/*') && git checkout --theirs -- $f && git add -- $f
 ```
 
-At most three times. Any other conflict → `git rebase --abort`, report the files, stop.
+- submodule pointers — step 1 guaranteed the commit's pointer is the newest; stage whatever is left:
+
+```bash
+cd ~/Sites/huam.ing && git add $(git diff --name-only --diff-filter=U)
+```
+
+Then `GIT_EDITOR=true git rebase --continue`, at most three times.
 
 Then prove no content repo went backwards against what is deployed. Any `REWIND` halts the publish:
 
