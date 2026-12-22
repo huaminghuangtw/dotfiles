@@ -24,6 +24,14 @@ fields nothing reads, options that never vary, props or labels that no longer ca
 weight. Then what it duplicates, what the next obvious need will make awkward, what
 it will cost to keep in this shape.
 
+Check the work against the standard that governs it, not against the codebase's
+habits: run the format's validator (W3C Feed Validator for a feed, the W3C Nu
+validator for markup), read the spec, best-practices profile or framework docs — run
+them, don't recall them. Each gap is a candidate like any other, and the two buckets
+sort it: a recommendation with one answer is a tweak, one that changes what a reader
+or user sees is a lever. Cite the source (validator line, spec section) beside every
+gap, so a finding reads as a fact and never as a preference.
+
 ## Sort everything into two buckets
 
 Ask of each candidate: **does this need a decision, or does it have one answer?**
