@@ -89,10 +89,18 @@ applyTo: "**"
   is named `Debt: <real fix> — <why not now>`.
 - Same bug twice in the same area means the design is wrong: stop, say what is
   structurally broken, and get a decision before the second patch.
+- A reported bug or inconsistency is one example of its class. The same shape is
+  usually elsewhere: in the same turn, enumerate every occurrence of the class —
+  templates, CSS, build-time scripts, feeds, OG surfaces — fix them all or name
+  the ones you left, and report the class you swept. "Check if there are others"
+  is never the user's follow-up.
 - Done is judged on rendered and built output, not source. Audits compare
   computed values (greps miss `cn()` and data-driven classes), a collapse needs
   an identical diff, the pattern you removed must sweep empty, and every state
-  gets rendered — not just the default one.
+  gets rendered — not just the default one. A shared owner is done only when
+  every surface it feeds is checked — page, tooltip, feed XML, OG image, flat
+  text, JSON indexes — not the first surface that passes; a reader or image the
+  user saw is checked as that artifact.
 - More than one file, a new data path, or a bug fixed before → plan first; no
   edits during planning. The plan lives in the reply, never on disk — no
   `docs/superpowers/plans/`, `specs/` or design documents in the repo.
@@ -110,3 +118,8 @@ applyTo: "**"
 - No narrating comments on small helpers; the name is the documentation.
 - Leave nothing behind and nothing extra: no dead code, debug output or
   commented-out blocks, and no unrelated refactor riding along in the change.
+  Moving a rule to its owner is two changes — the owner, and the deletion of every
+  declaration that used to spell it. Enumerate consumers (templates, scripts,
+  attribute- and JS-generated class names) rather than grepping the class name,
+  which the definition itself matches, and audit every template, not a rendered
+  sample.

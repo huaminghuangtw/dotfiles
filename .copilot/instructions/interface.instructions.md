@@ -196,3 +196,10 @@ for a brand-new site, ask which direction it should take.
   panel edges, tints and data ramps stay derived from `--foreground`, so a theme
   is a token swap, never a per-component branch. `applyTheme` owns the switch and
   resolves `system` to one of the two; there is no third palette.
+- A microblog note is short, untitled and shown whole. Every surface that carries
+  it — index, `/latest`, `CollectionRow`, activity row, palette, OG card, RSS
+  item — renders the entire note once, as plain text on one line. Never
+  excerpt-truncate it, never title it with the date, and a stream feed item is
+  title + link + description only (no OG image, avatar, signature or reading
+  time). No feed previews the OG image; other collections keep their normal item
+  shape.
